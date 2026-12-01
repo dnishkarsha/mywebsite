@@ -506,3 +506,15 @@ a.plink:hover{transform:translateY(-2px);text-decoration:none;color:var(--ink);b
 .cta .soc .b-rg span{font-size:1.35rem}
 @media (max-width:1100px) and (min-width:681px){.cta{grid-template-columns:1fr;grid-template-areas:"lbl" "mail" "soc" "act"}.t.w4.cta{grid-row:span 2}}
 @media (max-width:1100px) and (min-width:901px){.t.w4.cta{grid-row:span 1;grid-template-columns:1fr auto;grid-template-areas:"lbl lbl" "mail act" "soc soc";row-gap:10px}.cta .soc{height:92px;gap:8px;padding:10px}.cta .soc .cbadge{width:40px;height:40px}}
+
+/* cookie notice */
+.copyright{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cookie-link{color:rgba(255,255,255,.55)!important}
+.cookie-note{position:fixed;left:16px;bottom:16px;z-index:60;max-width:380px;background:var(--navy);color:rgba(255,255,255,.88);border-radius:18px;padding:16px 18px;box-shadow:0 12px 32px rgba(14,24,40,.28);font-size:.88rem;line-height:1.5;animation:cookieIn .35s ease-out}
+.cookie-note p{margin:0 0 12px}
+.cookie-btns{display:flex;gap:8px;justify-content:flex-end}
+.cookie-btns button{font:600 .85rem var(--sans);border-radius:10px;padding:.5rem 1rem;cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff}
+.cookie-btns .cookie-yes{background:var(--accent);border-color:var(--accent)}
+.cookie-btns button:hover{filter:brightness(1.1)}
+@keyframes cookieIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:520px){.cookie-note{left:12px;right:12px;bottom:12px;max-width:none}}
