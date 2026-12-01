@@ -33,3 +33,33 @@ document.querySelectorAll('.mail-obf').forEach(function(a){
   a.addEventListener('mouseenter',set);a.addEventListener('focus',set);a.addEventListener('touchstart',set,{passive:true});
   a.addEventListener('click',function(ev){set();});
 });
+/* Google Analytics, loaded only after the visitor accepts the cookie notice */
+(function(){
+  var id=window.GA_ID,KEY='nd-analytics-consent',loaded=false;
+  if(!id)return;
+  function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function put(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+  function load(){
+    if(loaded)return;loaded=true;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    gtag('js',new Date());gtag('config',id,{anonymize_ip:true});
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);
+  }
+  function clearGA(){
+    document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
+      if(n.indexOf('_ga')===0){var h=location.hostname.replace(/^www\./,'');
+        ['', '; domain=.'+h, '; domain='+location.hostname].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+d;});}});
+  }
+  function banner(){
+    if(document.querySelector('.cookie-note'))return;
+    var b=document.createElement('div');b.className='cookie-note';b.setAttribute('role','region');b.setAttribute('aria-label','Cookie notice');
+    b.innerHTML='<p>This site uses Google Analytics cookies to count visits anonymously. No ads, no names.</p><div class="cookie-btns"><button type="button" class="cookie-no">No thanks</button><button type="button" class="cookie-yes">Accept</button></div>';
+    document.body.appendChild(b);
+    b.querySelector('.cookie-yes').onclick=function(){put('granted');b.remove();load();};
+    b.querySelector('.cookie-no').onclick=function(){var was=get()==='granted';put('denied');b.remove();if(was){clearGA();location.reload();}};
+  }
+  var c=get();
+  if(c==='granted')load();else if(c!=='denied')banner();
+  document.querySelectorAll('.cookie-link').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();banner();});});
+})();
