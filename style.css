@@ -560,3 +560,13 @@ a.plink:hover{transform:translateY(-2px);text-decoration:none;color:var(--ink);b
 .ac-fig img{background:#eef1f5;border-radius:18px;padding:14px}
 .ac-fig img{background:radial-gradient(120% 90% at 50% 40%,#243a57 0%,var(--navy) 75%);padding:18px}
 .fig-t img.gif-panel{background:radial-gradient(120% 90% at 50% 40%,#243a57 0%,var(--navy) 75%);padding:10px;object-fit:contain}
+/* tablet: use the menu button below 1000px so the nav never overflows */
+@media (max-width:1000px){
+  .site-header{position:sticky}
+  .menu-btn{display:block;width:40px;height:40px;position:relative;cursor:pointer}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{position:absolute;left:9px;width:22px;height:2px;background:#fff;content:""}
+  .menu-btn span{top:19px}.menu-btn span::before{top:-7px;left:0}.menu-btn span::after{top:7px;left:0}
+  .site-header nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:rgba(15,27,45,.96);border-radius:16px;border:0;padding:.6rem}
+  #menu-toggle:checked ~ nav{display:flex}
+}
+@media (min-width:681px) and (max-width:1000px){.ac-grid{grid-template-columns:260px 1fr}.ac-card{position:sticky}}
