@@ -579,3 +579,12 @@ a.plink:hover{transform:translateY(-2px);text-decoration:none;color:var(--ink);b
 }
 @media (min-width:1500px){.ac-grid{grid-template-columns:minmax(280px,360px) minmax(0,1fr)}}
 @media (min-width:1500px){.ac-bio{grid-template-rows:auto;align-items:start}.ac-bio > *{margin-top:0}.ac-bio h2{margin-bottom:16px}}
+
+/* Official brand icons (inline SVG) */
+.ico{width:52%;height:52%;display:block;fill:currentColor}
+.ac-soc a .ico{width:20px;height:20px}
+.ac-soc a.s-li{background:#0a66c2}.ac-soc a.s-gs{background:#4285f4}.ac-soc a.s-rg{background:#00ccbb}
+.ac-soc a.s-mail{background:var(--navy)}.ac-soc a.s-cv{background:var(--accent)}
+.ac-soc a:hover{background:var(--navy);filter:none}
+.ac-soc a.s-mail:hover{background:var(--accent)}
+.cbadge .ico{width:50%;height:50%}
