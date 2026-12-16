@@ -604,3 +604,14 @@ img.mark.logo{background:none;padding:0;width:36px;height:36px;border-radius:9px
 .pub.with-img img.cover{width:96px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;box-shadow:0 4px 14px -6px rgba(15,27,45,.35)}
 .pub.with-img:has(img.cover){grid-template-columns:96px 1fr;align-items:start}
 @media (max-width:680px){.pub.with-img:has(img.cover){grid-template-columns:72px 1fr}.pub.with-img img.cover{width:72px}}
+
+/* Home: big name banner above the profile section */
+.page-head.photo.name-hero{padding:150px 0 0;text-align:center}
+.page-head.photo.name-hero::before{background:linear-gradient(180deg,rgba(15,27,45,.55) 0%,rgba(15,27,45,.45) 60%,rgba(15,27,45,.7) 100%)}
+.name-hero .eyebrow{display:none}
+.name-hero h1{font-size:clamp(2.6rem,7.5vw,6rem);text-transform:uppercase;letter-spacing:.05em;font-weight:600;max-width:none;margin:0 auto;line-height:1}
+.name-hero .hero-sub{max-width:none;margin:22px auto 0;font-size:clamp(1rem,1.6vw,1.25rem);font-weight:400}
+.name-hero .hero-sub b{font-weight:600;color:#fff}
+.name-hero .quake{margin:34px 0 22px}
+.ac-about.after-hero{margin-top:0;padding-top:64px}
+.name-hero h1{font-family:'Merriweather',Georgia,serif;font-weight:700;letter-spacing:.02em}
