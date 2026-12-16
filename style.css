@@ -570,3 +570,12 @@ a.plink:hover{transform:translateY(-2px);text-decoration:none;color:var(--ink);b
   #menu-toggle:checked ~ nav{display:flex}
 }
 @media (min-width:681px) and (max-width:1000px){.ac-grid{grid-template-columns:260px 1fr}.ac-card{position:sticky}}
+@media (min-width:1500px){
+  .ac-about{padding-bottom:48px}
+  .ac-bio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(32px,4vw,72px);align-content:start}
+  .ac-bio > *{grid-column:1}
+  .ac-bio .ac-two{grid-column:2;grid-row:1/span 7;margin:6px 0 0;align-self:start;max-width:none}
+  .ac-bio p{max-width:none}
+}
+@media (min-width:1500px){.ac-grid{grid-template-columns:minmax(280px,360px) minmax(0,1fr)}}
+@media (min-width:1500px){.ac-bio{grid-template-rows:auto;align-items:start}.ac-bio > *{margin-top:0}.ac-bio h2{margin-bottom:16px}}
