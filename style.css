@@ -594,3 +594,8 @@ a.plink:hover{transform:translateY(-2px);text-decoration:none;color:var(--ink);b
 
 /* Logo (round seal, ECG N + slipped-fault D) */
 img.mark.logo{background:none;padding:0;width:36px;height:36px;border-radius:9px;display:block}
+
+/* Research project tiles: show whole figures, not crops */
+.proj-nav img{height:auto;aspect-ratio:4/3;object-fit:contain;padding:10px;border-bottom:1px solid var(--line)}
+.proj-nav img.photo{object-fit:cover;padding:0}
+.proj-nav span{flex:1}
