@@ -615,3 +615,5 @@ img.mark.logo{background:none;padding:0;width:36px;height:36px;border-radius:9px
 .name-hero .quake{margin:34px 0 22px}
 .ac-about.after-hero{margin-top:0;padding-top:64px}
 .name-hero h1{font-family:'Merriweather',Georgia,serif;font-weight:700;letter-spacing:.02em}
+.name-hero .quake{display:none}
+.page-head.photo.name-hero{padding-bottom:70px}
